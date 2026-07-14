@@ -1,0 +1,6 @@
+{
+  "name": "STUDYTRACK",
+  "description": "KMTC Radiography student academic portal with progress trackers, grade engines, revision past papers, rotation rosters, and region-locked study hub forums.",
+  "requestFramePermissions": ["notifications"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

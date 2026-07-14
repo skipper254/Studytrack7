@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    match /users/{userId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /adminRoles/{roleId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+
+    match /grades/{gradeId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /studentStats/{statId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /events/{eventId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /rosters/{rosterId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /chatRooms/{roomId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /messages/{messageId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /chatMembers/{memberId} {
+      allow read, write: if isAuthenticated();
+    }
+  }
+}

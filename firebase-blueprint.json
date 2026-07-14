@@ -1,0 +1,150 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Student or Admin user profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "regNumber": { "type": "string", "description": "Registration number e.g. KMTC/RAD/2024/0123" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "year": { "type": "integer" },
+        "semester": { "type": "integer" },
+        "role": { "type": "string", "enum": ["student", "admin"] }
+      },
+      "required": ["uid", "regNumber", "fullName", "email", "whatsappNumber", "year", "semester", "role"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Administrative roles and levels",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "adminLevel": { "type": "string", "enum": ["super", "classRep"] },
+        "assignedYear": { "type": "integer" },
+        "assignedSemester": { "type": "integer" }
+      },
+      "required": ["userId", "adminLevel"]
+    },
+    "Grade": {
+      "title": "Grade",
+      "description": "Student grade for a specific curriculum module",
+      "type": "object",
+      "properties": {
+        "studentReg": { "type": "string" },
+        "moduleCode": { "type": "string" },
+        "semesterKey": { "type": "string" },
+        "score": { "type": "number" },
+        "remarks": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentReg", "moduleCode", "semesterKey", "score", "remarks", "updatedAt"]
+    },
+    "StudentStat": {
+      "title": "StudentStat",
+      "description": "Aggregated stats for the student's semester",
+      "type": "object",
+      "properties": {
+        "studentReg": { "type": "string" },
+        "semesterKey": { "type": "string" },
+        "averageScore": { "type": "number" },
+        "modulesAtRisk": { "type": "integer" },
+        "overallStatus": { "type": "string", "enum": ["Excellent", "Good", "At Risk", "Critical"] }
+      },
+      "required": ["studentReg", "semesterKey", "averageScore", "modulesAtRisk", "overallStatus"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Academic or social event/reminder",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "eventType": { "type": "string", "enum": ["academic", "social"] },
+        "moduleCode": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "targetYear": { "type": "integer" },
+        "targetSemester": { "type": "integer" },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["title", "description", "eventType", "date", "targetYear", "targetSemester", "createdBy"]
+    },
+    "Roster": {
+      "title": "Roster",
+      "description": "Roster file link for a semester",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "year": { "type": "integer" },
+        "semester": { "type": "integer" },
+        "googleSheetUrl": { "type": "string" },
+        "effectiveDate": { "type": "string", "format": "date-time" },
+        "uploadedBy": { "type": "string" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["title", "year", "semester", "googleSheetUrl", "effectiveDate", "uploadedBy", "isActive"]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "Chat channels grouped by module or year",
+      "type": "object",
+      "properties": {
+        "roomName": { "type": "string" },
+        "roomType": { "type": "string", "enum": ["module", "year"] },
+        "moduleCode": { "type": "string" },
+        "targetYear": { "type": "integer" },
+        "targetSemester": { "type": "integer" }
+      },
+      "required": ["roomName", "roomType"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Message sent in a chat room",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "senderReg": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "senderReg", "senderName", "text", "timestamp"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "Main collection of registered students and admins"
+    },
+    "adminRoles": {
+      "schema": "AdminRole",
+      "description": "Specific permissions for Super Admin and Class Rep roles"
+    },
+    "grades": {
+      "schema": "Grade",
+      "description": "Collection tracking grades for students per module"
+    },
+    "studentStats": {
+      "schema": "StudentStat",
+      "description": "Pre-computed metrics for fast dashboard rendering"
+    },
+    "events": {
+      "schema": "Event",
+      "description": "Reminders, tests, and events scheduled by admins"
+    },
+    "rosters": {
+      "schema": "Roster",
+      "description": "Timetable and duty rosters synced via Google Sheets"
+    },
+    "chatRooms": {
+      "schema": "ChatRoom",
+      "description": "A list of academic modules and year chat rooms"
+    },
+    "messages": {
+      "schema": "Message",
+      "description": "Chat histories for each chat room"
+    }
+  }
+}
